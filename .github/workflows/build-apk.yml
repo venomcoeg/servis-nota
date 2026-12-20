@@ -10,24 +10,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: '20'
 
       - name: Setup Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          # Avoid legacy "tools" package (removed) which breaks sdkmanager.
-          packages: ''
+        uses: android-actions/setup-android@v4
 
       - name: Install dependencies
         run: npm install
@@ -48,7 +45,7 @@ jobs:
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug
 
       - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: servis-nota-debug-apk
           path: android/app/build/outputs/apk/debug/*.apk
