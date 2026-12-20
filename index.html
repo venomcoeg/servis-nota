@@ -6,8 +6,10 @@
   <meta name="theme-color" content="#1e40af" />
   <link rel="icon" type="image/png" href="./icon.png" />
   <link rel="apple-touch-icon" href="./icon.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="description" content="Manajemen Servis & Nota Konter - Offline First" />
   <title>Manajemen Servis & Nota Konter</title>
   <!-- Tailwind CSS via CDN (ringan, cocok prototipe/APK; bisa diganti build lokal saat produksi) -->
@@ -508,5 +510,15 @@
   <script src="./vendor/capacitor.js"></script>
   <script src="./vendor/bluetoothserial.js"></script>
   <script type="module" src="./app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        const isLocalhost = ['localhost', '127.0.0.1'].includes(location.hostname);
+        if (location.protocol === 'https:' || isLocalhost) {
+          navigator.serviceWorker.register('./sw.js').catch((err) => console.warn('SW register failed:', err));
+        }
+      });
+    }
+  </script>
 </body>
 </html>

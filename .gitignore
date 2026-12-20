@@ -3,3 +3,12 @@ license.src.js
 keygen.html
 _tmp_*.py
 _fix_*.py
+
+# Build / deps
+node_modules/
+www/
+android/
+*.apk
+*.aab
+.gradle/
+.DS_Store

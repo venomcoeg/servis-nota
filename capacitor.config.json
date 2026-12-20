@@ -1,0 +1,9 @@
+{
+  "appId": "com.konter.servisnota",
+  "appName": "Servis Nota Konter",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}

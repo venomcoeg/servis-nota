@@ -1,0 +1,15 @@
+{
+  "name": "Manajemen Servis & Nota Konter",
+  "short_name": "Servis Nota",
+  "description": "Aplikasi manajemen servis HP/elektronik & nota konter. Offline-first.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#1e40af",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "icon.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any maskable" },
+    { "src": "resources/icon-only.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" }
+  ]
+}
