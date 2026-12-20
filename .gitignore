@@ -4,6 +4,10 @@ keygen.html
 _tmp_*.py
 _fix_*.py
 
+# Secrets / env
+.env
+.env.*
+
 # Build / deps
 node_modules/
 www/
