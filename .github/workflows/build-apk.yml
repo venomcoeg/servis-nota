@@ -4,6 +4,11 @@ on:
   workflow_dispatch:
   push:
     branches: [ master, main ]
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
 
 jobs:
   build-apk:
@@ -49,3 +54,15 @@ jobs:
         with:
           name: servis-nota-debug-apk
           path: android/app/build/outputs/apk/debug/*.apk
+
+      - name: Publish APK to GitHub Release (tag builds)
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          APK_PATH=$(ls android/app/build/outputs/apk/debug/*.apk | head -n 1)
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" "$APK_PATH" --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" "$APK_PATH" --generate-notes --title "Servis Nota ${GITHUB_REF_NAME}"
+          fi
