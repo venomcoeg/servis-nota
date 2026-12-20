@@ -25,6 +25,9 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          # Avoid legacy "tools" package (removed) which breaks sdkmanager.
+          packages: ''
 
       - name: Install dependencies
         run: npm install
