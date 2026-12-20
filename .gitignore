@@ -1,0 +1,5 @@
+# .gitignore
+license.src.js
+keygen.html
+_tmp_*.py
+_fix_*.py
