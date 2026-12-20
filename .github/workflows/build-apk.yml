@@ -46,6 +46,16 @@ jobs:
       - name: Sync Capacitor
         run: npx cap sync android
 
+      - name: Generate Android app icons (override Capacitor defaults)
+        run: |
+          # Remove default Capacitor launcher icons so they cannot leak into the APK
+          find android/app/src/main/res -type f \( -name 'ic_launcher*.png' -o -name 'ic_launcher*.webp' -o -name 'ic_launcher*.xml' \) -delete || true
+          # Generate icons from resources/icon.png (source icon) for Android
+          npx --yes @capacitor/assets generate --android --iconBackgroundColor '#0b223d'
+          # Verify generated launcher icons exist
+          echo "== Generated launcher icons =="
+          find android/app/src/main/res -type f \( -name 'ic_launcher*' -o -name 'ic_launcher_background*' \) -print | sort
+
       - name: Build debug APK
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug
 

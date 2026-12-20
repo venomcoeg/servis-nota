@@ -1,4 +1,4 @@
-const CACHE_NAME = 'servis-nota-v1';
+const CACHE_NAME = 'servis-nota-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -56,3 +56,4 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
